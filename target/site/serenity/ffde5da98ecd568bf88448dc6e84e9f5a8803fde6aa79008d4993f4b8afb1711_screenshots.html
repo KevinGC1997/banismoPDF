@@ -1,0 +1,255 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>Screenshots</title>
+
+<link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="57x57" href="apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="bootstrap-icons/bootstrap-icons.css">
+<!-- JQuery -->
+<script type="text/javascript" src="scripts/jquery-1.11.1.min.js"></script><!-- Required Stylesheets -->
+<link href="bootstrap-treeview/dist/bootstrap-treeview.min.css" rel="stylesheet">
+
+<!-- Required Javascript -->
+<script src="bootstrap-treeview/dist/bootstrap-treeview.min.js"></script><!-- DataTables -->
+<link type="text/css" href="datatables/1.13.1/datatables.min.css" rel="stylesheet" />
+<script type="text/javascript" src="datatables/1.13.1/datatables.min.js"></script>
+<script type="text/javascript" src="datatables/1.13.1/time-elapsed-dhms.js"></script>
+
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="bootstrap/js/bootstrap.min.js"></script>
+
+
+<script>
+    jQuery.fn.dataTable.ext.type.order['time-elapsed-dhms-pre'] = function(data) {
+
+        var matches = data.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i);
+        var multipliers = {
+            ms: 1,
+            s: 1000,
+            m: 60000,
+            h: 3600000,
+            d: 86400000
+        };
+
+        if (matches) {
+            var multiplier = multipliers[matches[2].toLowerCase()];
+            return parseFloat(matches[1]) * multiplier;
+        } else {
+            return -1;
+        };
+    };
+</script>
+<link rel="stylesheet" href="css/core.css"/>
+<link rel="stylesheet" href="css/link.css"/>
+<link type="text/css" media="screen" href="css/screen.css" rel="Stylesheet"/>
+<!--CHART.JS-->
+<script src="chartjs/chart.js"></script>
+<script src="chartjs/chartjs-plugin-datalabels@2.0.0"></script>
+<script src="chartjs/patternomaly.min.js"></script>
+<script>
+    // Register the plugin to all charts:
+    Chart.register(ChartDataLabels);
+</script>
+<!-- Nivo Slider -->
+<link rel="stylesheet" href="nivo-slider/3.2/nivo-slider.css" type="text/css" media="screen" />
+<link rel="stylesheet" href="nivo-slider/3.2/themes/default/default.css" type="text/css" media="screen" />
+<script src="nivo-slider/3.2/jquery.nivo.slider.pack.js" type="text/javascript"></script>
+
+    <script type="text/javascript">
+
+        function getUrlVars() {
+            var vars = {};
+            var parts = window.location.href.replace(/[?&]+([^=&]+)=([^&]*)/gi, function (m, key, value) {
+                vars[key] = value;
+            });
+            return vars;
+        }
+
+        var screenshotIndex = getUrlVars()["screenshot"];
+
+        $(window).load(function () {
+            $('#slider').nivoSlider({
+                startSlide: screenshotIndex,
+                effect: 'fade',
+                animSpeed: 200,
+                manualAdvance: true
+            });
+        });
+
+        $(window).keydown(function(e) {
+            switch(e.which) {
+                case 37:
+                    $('a.nivo-prevNav').click();
+                    break;
+                case 39:
+                    $('a.nivo-nextNav').click();
+                    break;
+            }
+        });
+    </script>
+
+</head>
+
+<body>
+<div id="topheader">
+    <div id="topbanner">
+        <div id="logo"><a href="index.html"><img src="images/serenity-logo.png" border="0"/></a></div>
+        <div id="projectname-banner" style="float:right">
+            <span class="projectname">
+                <span class="projecttitle">Serenity BDD Report</span>
+                <span class="projectsubtitle"></span>
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="middlecontent">
+    <div id="contenttop">
+        <div class="middlebg">
+            <span class="breadcrumbs">
+                <a href="index.html">Home</a>
+                > <span class="truncate-40"><a
+                    href="09b53d7eeeb37a0ace91ddc39af21f85c243a2f90eef0d5ecebd330300120810.html">El Usuario Descarga PDF Y Lo Valida</a></span>
+                > <span class="truncate-60"><a
+                    href="ffde5da98ecd568bf88448dc6e84e9f5a8803fde6aa79008d4993f4b8afb1711.html">usuario descarga PDF </a></span>
+                > Screenshots
+            </span>
+        </div>
+        <div class="rightbg"></div>
+    </div>
+
+    <div class="clr"></div>
+
+    <!--/* starts second table*/-->
+<div>
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="active">
+            <a href="#"><i class="bi bi-journal-check"></i> Overall Test Results</a>
+        </li>
+        <li >
+            <a href="capabilities.html"><i class="bi bi-journal-text"></i> Requirements</a>
+        </li>
+    </ul>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 08-12-2026 02:55</span>
+    <br style="clear:left"/>
+</div>
+
+    <div class="clr"></div>
+
+
+    <div id="contentbody">
+        <div class="titlebar">
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td>
+                            <div>
+                                <h3 class="discreet-story-header">
+                                    <i class="fs-2 bi bi-chat-left-quote large-icon"></i>
+                                    <span class="story-header-title">El Usuario Descarga PDF Y Lo Valida</span>
+                                    <span class="badge tag-badge" style="">Feature</span>
+                                </h3>
+
+                                <div class="discreet-requirement-narrative-title">
+                                
+                                </div>
+                            </div>
+
+                        </td>
+                        <td valign="top" align="right">
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="f55cf301e8f51d63aebeb8bc8dbe880df940586e2a502c7a3e24c2b639523f8f.html">Windows
+                                </a>
+                                </span>
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td colspan="2" class="test-title-bar">
+                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon fa-2x' title='SUCCESS'></i></a></span>
+                            <span class="test-case-title">
+                                <span class="success-color">usuario descarga PDF
+                                    <span class="related-issue-title"></span>
+                                </span>
+                            </span>
+
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="clr"></div>
+
+    <div class="story-title">
+        <h3>Scenario:</h3>
+        <div class="scenario">Given que el usuario ingresa a la &lt;web&gt;<br>When se dirige a cuentas<br>Then descarga y valida el &lt;PDF&gt;</div>
+    </div>
+
+    <div id="beforetable"></div>
+    <div id="contenttilttle">
+        <div class="slider-wrapper theme-default">
+            <div id="slider">
+                <img src="585ec3fd1d0c6c87200bc6b262b069f1e042462e8e5a6cbd739abc21d7192dd3.png" title=" 1: usuario descarga PDF ({web=https://www.banistmo.com/empresas, PDF=https://assets.ctfassets.net/catp2t59asao/4lKTCdsD2dIN7Uh6LZCwHT/bd1fe44e0bd198c0b8f2f55b2e438073/Contrato-Unico-de-Productos-y-Serv-Bancarios.pdf})" width="1920"/>
+                <img src="585ec3fd1d0c6c87200bc6b262b069f1e042462e8e5a6cbd739abc21d7192dd3.png" title=" Given que el usuario ingresa a la https://www.banistmo.com/empresas" width="1920"/>
+                <img src="585ec3fd1d0c6c87200bc6b262b069f1e042462e8e5a6cbd739abc21d7192dd3.png" title=" User opens the browser at https://www.banistmo.com/empresas" width="1920"/>
+                <img src="52a330adc50381fa0d43068e7cdc083a3ab6ae47f3036725537bb1b30f643ad1.png" title=" User opens the browser at https://www.banistmo.com/empresas (completed)" width="1920"/>
+                <img src="52a330adc50381fa0d43068e7cdc083a3ab6ae47f3036725537bb1b30f643ad1.png" title=" Given que el usuario ingresa a la https://www.banistmo.com/empresas (completed)" width="1920"/>
+                <img src="52a330adc50381fa0d43068e7cdc083a3ab6ae47f3036725537bb1b30f643ad1.png" title=" When se dirige a cuentas" width="1920"/>
+                <img src="52a330adc50381fa0d43068e7cdc083a3ab6ae47f3036725537bb1b30f643ad1.png" title=" User validate pdf" width="1920"/>
+                <img src="52a330adc50381fa0d43068e7cdc083a3ab6ae47f3036725537bb1b30f643ad1.png" title=" User clicks on Boton de productos" width="1920"/>
+                <img src="033b7555437ac0768889ddb6c3261b286c1cd84086ac59733e72fd83fe477b84.png" title=" User clicks on Boton de productos (completed)" width="1920"/>
+                <img src="033b7555437ac0768889ddb6c3261b286c1cd84086ac59733e72fd83fe477b84.png" title=" User clicks on boton de productos" width="1920"/>
+                <img src="5ae4662e6a7d662e25ac75e49857c34fa3e5be1d069ff8f69242f9d4de6661af.png" title=" User clicks on boton de productos (completed)" width="1920"/>
+                <img src="5ae4662e6a7d662e25ac75e49857c34fa3e5be1d069ff8f69242f9d4de6661af.png" title=" User clicks on boton de cuentas" width="1920"/>
+                <img src="6696f4f5575f09e052b425f5a9f82771d76554ac2fa8806240a762610b2fd8d9.png" title=" User clicks on boton de cuentas (completed)" width="1920"/>
+                <img src="639b026cf3877fef9f9d11b78249968586e3df451377a05b74476b936a902944.png" title=" User clicks on boton mas" width="1920"/>
+                <img src="6d7d068f44392bb5e87882b5f4807736416e51f6111184a1505fd9f5d571d63c.png" title=" User clicks on boton mas (completed)" width="1920"/>
+                <img src="64bd31181ea6528ad074e0192f3e0de7a163b7c6e8b0ffcaaf1bc6e0127b3340.png" title=" User clicks on boton documentos" width="1920"/>
+                <img src="01cf4b40956a5b98426518d63b39bdaf6a7e528f3f6ddf570e37639af90383e7.png" title=" User clicks on boton documentos (completed)" width="1920"/>
+                <img src="ba8aa4c4c8aba4d8330693c91ff7ab4530844ca27c149d6243ea66a6d4b9d43b.png" title=" User clicks on boton descarga pdf" width="1920"/>
+                <img src="3f4195893da17ec99a6d75e4060043344bbe1b5f161c8db13a926405cd8caf20.png" title=" User clicks on boton descarga pdf (completed)" width="1920"/>
+                <img src="3f4195893da17ec99a6d75e4060043344bbe1b5f161c8db13a926405cd8caf20.png" title=" User switches to new window" width="1920"/>
+                <img src="4dc4066603e74d1f9163b145956b50046160c7102fceb262139135fdd347d88d.png" title=" User switches to new window (completed)" width="1920"/>
+                <img src="c8d79389029c201a3c68c645ac2b0b0fc1fc68c4a7e0dacc00a18bfab6cccd96.png" title=" User validate pdf (completed)" width="1920"/>
+                <img src="44f02ea5931b088453034fdeaddc05c00724633587dd6b28d27bf22e4c8c182a.png" title=" When se dirige a cuentas (completed)" width="1920"/>
+                <img src="44f02ea5931b088453034fdeaddc05c00724633587dd6b28d27bf22e4c8c182a.png" title=" Then descarga y valida el https://assets.ctfassets.net/catp2t59asao/4lKTCdsD2dIN7Uh6LZCwHT/bd1fe44e0bd198c0b8f2f55b2e438073/Contrato-Unico-de-Productos-y-Serv-Bancarios.pdf" width="1920"/>
+                <img src="44f02ea5931b088453034fdeaddc05c00724633587dd6b28d27bf22e4c8c182a.png" title=" Then validateURLpdf should be a string containing 'https://assets.ctfassets.net/catp2t59asao/4lKTCdsD2dIN7Uh6LZCwHT/bd1fe44e0bd198c0b8f2f55b2e438073/Contrato-Unico-de-Productos-y-Serv-Bancarios.pdf'" width="1920"/>
+                <img src="44f02ea5931b088453034fdeaddc05c00724633587dd6b28d27bf22e4c8c182a.png" title=" 1: usuario descarga PDF ({web=https://www.banistmo.com/empresas, PDF=https://assets.ctfassets.net/catp2t59asao/4lKTCdsD2dIN7Uh6LZCwHT/bd1fe44e0bd198c0b8f2f55b2e438073/Contrato-Unico-de-Productos-y-Serv-Bancarios.pdf}) (completed): <span class='success-color'>SUCCESS</span>" width="1920"/>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+<div id="beforefooter"></div>
+<div id="bottomfooter">
+    <span class="version">Serenity BDD version 3.7.1</span>
+</div>
+</body>
+</html>

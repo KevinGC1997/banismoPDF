@@ -1,0 +1,59 @@
+plugins {
+    id "net.serenity-bdd.serenity-gradle-plugin" version "3.3.0"
+    id "java"
+}
+
+// Tareas por defecto al ejecutar `gradle`
+defaultTasks "clear", "test", "aggregate"
+
+// Configuración de encoding para evitar problemas con caracteres especiales
+compileJava.options.encoding = "UTF-8"
+compileTestJava.options.encoding = "UTF-8"
+
+// Repositorios de dependencias
+repositories {
+    mavenCentral()
+}
+
+ext {
+    serenityCoreVersion = "3.7.1"
+    poiVersion          = "4.1.1"
+    ensureVersion       = "3.2.0"
+}
+
+dependencies {
+    // Serenity Core y librerías principales
+    implementation "net.serenity-bdd:serenity-core:${serenityCoreVersion}"
+    implementation "net.serenity-bdd:serenity-junit:${serenityCoreVersion}"
+    implementation "net.serenity-bdd:serenity-screenplay:${serenityCoreVersion}"
+    implementation "net.serenity-bdd:serenity-cucumber:${serenityCoreVersion}"
+
+    // Aserciones
+    implementation "org.assertj:assertj-core:${serenityCoreVersion}"
+
+    // Apache POI (Excel)
+    implementation "org.apache.poi:poi:${poiVersion}"
+    implementation "org.apache.poi:poi-ooxml:${poiVersion}"
+
+    // Serenity Ensure (validaciones más legibles)
+    implementation "net.serenity-bdd:serenity-ensure:${ensureVersion}"
+
+    // WebDriverManager (para manejar drivers automáticamente)
+    implementation "io.github.bonigarcia:webdrivermanager:5.8.0"
+}
+
+test {
+    useJUnit() // Usa JUnit4 (compatible con Serenity)
+    // Opcional: permitir que siga corriendo aunque haya fallos
+    gradle.startParameter.continueOnFailure = true
+    // Pasa todas las propiedades del sistema (ej: -Dcucumber.filter.tags=@tag)
+    systemProperties System.getProperties()
+    // Configuración de tags de Cucumber (puedes pasar desde la línea de comandos)
+    systemProperty "cucumber.filter.tags", System.getProperty("cucumber.filter.tags")
+}
+
+serenity{
+    testRoot="com.siigo.qastagin"
+    //requirementsBaseDir=["src/test/resources/com.siigo.qastagin"]
+    reports=["single-page-html"]
+}
